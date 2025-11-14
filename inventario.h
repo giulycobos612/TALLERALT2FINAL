@@ -1,15 +1,15 @@
 #ifndef INVENTARIO_H
 #define INVENTARIO_H
 
-#define LIMITE_PRODUCTOS 10
-#define TAM_NOMBRE 30
+#define LIMITE_PRODUCTOS 50
+#define TAM_NOMBRE 50
 
-void cargarProductos(char listaNombres[][TAM_NOMBRE], float listaPrecios[], int total);
-float sumarPrecios(float listaPrecios[], int total);
-float obtenerPromedio(float listaPrecios[], int total);
-int posicionMasCostoso(float listaPrecios[], int total);
-int posicionMasEconomico(float listaPrecios[], int total);
-int buscarPorNombre(char listaNombres[][TAM_NOMBRE], float listaPrecios[], int total, char nombreBuscado[]);
-void mostrarCatalogo(char listaNombres[][TAM_NOMBRE], float listaPrecios[], int total);
+void cargarProductos(char nombres[][TAM_NOMBRE], float precios[], int cantidad);
+void mostrarCatalogo(char nombres[][TAM_NOMBRE], float precios[], int cantidad);
+float sumarPrecios(float precios[], int cantidad);
+float obtenerPromedio(float precios[], int cantidad);
+int posicionMasCostoso(float precios[], int cantidad);
+int posicionMasEconomico(float precios[], int cantidad);
+int buscarPorNombre(char nombres[][TAM_NOMBRE], float precios[], int cantidad, char buscado[]);
 
 #endif

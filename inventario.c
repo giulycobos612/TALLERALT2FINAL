@@ -2,66 +2,84 @@
 #include <string.h>
 #include "inventario.h"
 
-void cargarProductos(char listaNombres[][TAM_NOMBRE], float listaPrecios[], int total) {
-    int i;
-    for (i = 0; i < total; i++) {
-        printf("\nProducto %d\n", i + 1);
-        printf("Nombre (sin espacios): ");
-        scanf("%s", listaNombres[i]);
 
-        printf("Precio: ");
-        scanf("%f", &listaPrecios[i]);
+void cargarProductos(char nombres[][TAM_NOMBRE], float precios[], int cantidad) {
+    for (int i = 0; i < cantidad; i++) {
+        printf("\n--- Producto %d ---\n", i + 1);
+
+        
+        do {
+            printf("Nombre: ");
+            scanf(" %49[^\n]", nombres[i]);  // lee hasta ENTER
+
+            if (strlen(nombres[i]) == 0) {
+                printf("El nombre no puede estar vacio.\n");
+            }
+        } while (strlen(nombres[i]) == 0);
+
+        
+        do {
+            printf("Precio: ");
+            scanf("%f", &precios[i]);
+
+            if (precios[i] <= 0) {
+                printf("Precio invalido, debe ser mayor que cero.\n");
+            }
+        } while (precios[i] <= 0);
     }
 }
 
-float sumarPrecios(float listaPrecios[], int total) {
-    float acumulado = 0.0;
-    int i;
-    for (i = 0; i < total; i++) {
-        acumulado += listaPrecios[i];
+
+void mostrarCatalogo(char nombres[][TAM_NOMBRE], float precios[], int cantidad) {
+    printf("\n=== CATALOGO ===\n");
+    for (int i = 0; i < cantidad; i++) {
+        printf("%d. %s - $%.2f\n", i + 1, nombres[i], precios[i]);
     }
-    return acumulado;
 }
 
-float obtenerPromedio(float listaPrecios[], int total) {
-    if (total == 0)
-        return 0;
-    return sumarPrecios(listaPrecios, total) / total;
-}
 
-int posicionMasCostoso(float listaPrecios[], int total) {
-    int posMax = 0;
-    int i;
-    for (i = 1; i < total; i++) {
-        if (listaPrecios[i] > listaPrecios[posMax])
-            posMax = i;
+float sumarPrecios(float precios[], int cantidad) {
+    float suma = 0;
+    for (int i = 0; i < cantidad; i++) {
+        suma += precios[i];
     }
-    return posMax;
+    return suma;
 }
 
-int posicionMasEconomico(float listaPrecios[], int total) {
-    int posMin = 0;
-    int i;
-    for (i = 1; i < total; i++) {
-        if (listaPrecios[i] < listaPrecios[posMin])
-            posMin = i;
+
+float obtenerPromedio(float precios[], int cantidad) {
+    if (cantidad == 0) return 0;
+    return sumarPrecios(precios, cantidad) / cantidad;
+}
+
+
+int posicionMasCostoso(float precios[], int cantidad) {
+    int pos = 0;
+    for (int i = 1; i < cantidad; i++) {
+        if (precios[i] > precios[pos]) {
+            pos = i;
+        }
     }
-    return posMin;
+    return pos;
 }
 
-int buscarPorNombre(char listaNombres[][TAM_NOMBRE], float listaPrecios[], int total, char nombreBuscado[]) {
-    int i;
-    for (i = 0; i < total; i++) {
-        if (strcmp(listaNombres[i], nombreBuscado) == 0)
+
+int posicionMasEconomico(float precios[], int cantidad) {
+    int pos = 0;
+    for (int i = 1; i < cantidad; i++) {
+        if (precios[i] < precios[pos]) {
+            pos = i;
+        }
+    }
+    return pos;
+}
+
+
+int buscarPorNombre(char nombres[][TAM_NOMBRE], float precios[], int cantidad, char buscado[]) {
+    for (int i = 0; i < cantidad; i++) {
+        if (strcmp(nombres[i], buscado) == 0) {
             return i;
+        }
     }
     return -1;
-}
-
-void mostrarCatalogo(char listaNombres[][TAM_NOMBRE], float listaPrecios[], int total) {
-    int i;
-    printf("\n=== LISTA DE PRODUCTOS ===\n");
-    for (i = 0; i < total; i++) {
-        printf("%d) %s - $%.2f\n", i + 1, listaNombres[i], listaPrecios[i]);
-    }
 }

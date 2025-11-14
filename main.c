@@ -8,6 +8,7 @@ int main() {
 
     printf("=== SISTEMA DE INVENTARIO ===\n");
 
+    
     do {
         printf("Ingrese la cantidad de productos (1-%d): ", LIMITE_PRODUCTOS);
         scanf("%d", &cantidadProd);
@@ -19,6 +20,7 @@ int main() {
 
     cargarProductos(nombresProd, preciosProd, cantidadProd);
 
+    
     do {
         printf("\n=== MENU ===\n");
         printf("1. Ver catalogo\n");
@@ -27,17 +29,27 @@ int main() {
         printf("4. Ver producto mas caro y mas economico\n");
         printf("5. Buscar producto por nombre\n");
         printf("0. Salir\n");
-        printf("Opcion: ");
-        scanf("%d", &opcion);
+
+        
+        do {
+            printf("Opcion: ");
+            scanf("%d", &opcion);
+
+            if (opcion < 0 || opcion > 5) {
+                printf("Opcion invalida, elija un numero entre 0 y 5.\n");
+            }
+        } while (opcion < 0 || opcion > 5);
 
         if (opcion == 1) {
             mostrarCatalogo(nombresProd, preciosProd, cantidadProd);
 
         } else if (opcion == 2) {
-            printf("Total del inventario: $%.2f\n", sumarPrecios(preciosProd, cantidadProd));
+            printf("Total del inventario: $%.2f\n",
+                   sumarPrecios(preciosProd, cantidadProd));
 
         } else if (opcion == 3) {
-            printf("Precio promedio: $%.2f\n", obtenerPromedio(preciosProd, cantidadProd));
+            printf("Precio promedio: $%.2f\n",
+                   obtenerPromedio(preciosProd, cantidadProd));
 
         } else if (opcion == 4) {
             int caro = posicionMasCostoso(preciosProd, cantidadProd);
@@ -49,7 +61,7 @@ int main() {
         } else if (opcion == 5) {
             char buscar[TAM_NOMBRE];
             printf("Nombre a buscar: ");
-            scanf("%s", buscar);
+            scanf(" %49s", buscar);
 
             int pos = buscarPorNombre(nombresProd, preciosProd, cantidadProd, buscar);
 
@@ -57,9 +69,6 @@ int main() {
                 printf("No existe.\n");
             else
                 printf("Encontrado: %s - $%.2f\n", nombresProd[pos], preciosProd[pos]);
-
-        } else if (opcion != 0)  {
-            printf("Opcion invalida. Intente otra vez.\n");
         }
 
     } while (opcion != 0);
