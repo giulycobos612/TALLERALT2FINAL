@@ -10,7 +10,7 @@ void cargarProductos(char nombres[][TAM_NOMBRE], float precios[], int cantidad) 
         
         do {
             printf("Nombre: ");
-            scanf(" %49[^\n]", nombres[i]);  // lee hasta ENTER
+            scanf(" %49[^\n]", nombres[i]);  
 
             if (strlen(nombres[i]) == 0) {
                 printf("El nombre no puede estar vacio.\n");

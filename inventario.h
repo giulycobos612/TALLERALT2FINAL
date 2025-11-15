@@ -1,7 +1,7 @@
 #ifndef INVENTARIO_H
 #define INVENTARIO_H
 
-#define LIMITE_PRODUCTOS 50
+#define LIMITE_PRODUCTOS 10
 #define TAM_NOMBRE 50
 
 void cargarProductos(char nombres[][TAM_NOMBRE], float precios[], int cantidad);
